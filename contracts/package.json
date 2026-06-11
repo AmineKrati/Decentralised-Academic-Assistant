@@ -1,0 +1,27 @@
+{
+  "name": "contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Smart contracts (RoleManager, AnnouncementLog, DocumentRegistry, AcknowledgmentLog) + viem test suite.",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "node": "hardhat node",
+    "clean": "hardhat clean",
+    "deploy:local": "hardhat ignition deploy ignition/modules/Deploy.ts --network localhost",
+    "export-abi": "node scripts/export-abi.js"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ignition": "^3.1.6",
+    "@nomicfoundation/hardhat-ignition-viem": "^3.1.5",
+    "@nomicfoundation/hardhat-toolbox-viem": "^5.0.0",
+    "@types/node": "^22.10.0",
+    "hardhat": "^3.0.0",
+    "typescript": "^5.7.0",
+    "viem": "^2.21.0"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.1.0"
+  }
+}

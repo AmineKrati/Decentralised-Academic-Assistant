@@ -1,0 +1,51 @@
+# ─── Dependencies ───────────────────────────────────────────
+node_modules/
+.pnpm-store/
+
+# ─── Secrets / environment ──────────────────────────────────
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+secrets.json
+
+# ─── Hardhat / Solidity ─────────────────────────────────────
+contracts/cache/
+contracts/artifacts/
+contracts/types/
+contracts/typechain-types/
+contracts/coverage/
+contracts/coverage.json
+contracts/ignition/deployments/
+
+# ─── Backend ────────────────────────────────────────────────
+backend/dist/
+backend/data/*.json
+!backend/data/.gitkeep
+backend/uploads/
+backend/logs/
+*.log
+
+# ─── AI / vector store local artifacts ──────────────────────
+backend/data/vector-store/
+*.sqlite
+*.db
+
+# ─── Build / coverage ───────────────────────────────────────
+dist/
+build/
+coverage/
+
+# ─── Editors / OS ───────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Misc ───────────────────────────────────────────────────
+*.tsbuildinfo
+.cache/
+tmp/

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AcadChain Hub</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2214%22 fill=%22%23101827%22/><text x=%2250%22 y=%2262%22 font-size=%2238%22 font-family=%22Arial%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%23ffb84d%22>AH</text></svg>" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand"><span class="logo">AH</span> AcadChain Hub</div>
+      <div class="wallet">
+        <span id="walletPill" class="pill"><span class="dot"></span> Non connecté</span>
+        <button id="connectBtn" class="btn small">Connecter MetaMask</button>
+      </div>
+    </header>
+
+    <main class="container home-layout">
+      <section class="hero">
+        <div class="hero-kicker">Portail local Hardhat · chainId 31337</div>
+        <h1>Portail académique <em>on-chain</em> et contrôlé</h1>
+        <p>
+          Un tableau de bord net pour gérer les annonces, les documents et les accusés
+          de lecture avec une preuve blockchain et un assistant IA limité au bon groupe.
+        </p>
+        <div class="hero-badges">
+          <span class="badge">Preuve blockchain</span>
+          <span class="badge">Accès par groupe</span>
+          <span class="badge">Lecture signée</span>
+          <span class="badge">Hash document</span>
+        </div>
+      </section>
+
+      <aside class="home-panel">
+        <div class="metric">
+          <span>01</span>
+          <strong>Publier</strong>
+          <p>Annonces et documents passent par une preuve vérifiable.</p>
+        </div>
+        <div class="metric">
+          <span>02</span>
+          <strong>Consulter</strong>
+          <p>Chaque étudiant voit uniquement les contenus de son groupe.</p>
+        </div>
+        <div class="metric">
+          <span>03</span>
+          <strong>Tracer</strong>
+          <p>Les accusés de lecture restent signés et consultables.</p>
+        </div>
+      </aside>
+
+      <section class="role-cards">
+        <a class="card role-card" href="student/index.html">
+          <div class="emoji">ET</div>
+          <div>
+            <h2>Console Étudiant</h2>
+            <p class="subtitle">
+              Pose des questions à l'assistant, consulte les annonces de ton groupe,
+              signe tes accusés de lecture et vérifie l'intégrité d'un document.
+            </p>
+          </div>
+        </a>
+        <a class="card role-card" href="professor/index.html">
+          <div class="emoji">PR</div>
+          <div>
+            <h2>Console Professeur</h2>
+            <p class="subtitle">
+              Publie des annonces, enregistre des documents on-chain et suis qui a lu quoi,
+              avec un historique infalsifiable.
+            </p>
+          </div>
+        </a>
+      </section>
+      <p class="footnote">
+        La blockchain est la source de vérité — l'IA n'est qu'un facilitateur.
+        Réseau local Hardhat · chainId 31337
+      </p>
+    </main>
+
+    <script type="module">
+      import { bindWallet } from "./shared/ui.js";
+      bindWallet({
+        pillEl: document.getElementById("walletPill"),
+        connectBtn: document.getElementById("connectBtn"),
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Console Étudiant — AcadChain Hub</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2214%22 fill=%22%23101827%22/><text x=%2250%22 y=%2262%22 font-size=%2238%22 font-family=%22Arial%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%23ffb84d%22>AH</text></svg>" />
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand"><span class="logo">ET</span> Console Étudiant</div>
+      <nav class="nav-links">
+        <a href="../index.html">Accueil</a>
+        <a href="../professor/index.html">Prof</a>
+      </nav>
+      <div class="wallet">
+        <span id="walletPill" class="pill"><span class="dot"></span> Non connecté</span>
+        <button id="connectBtn" class="btn small">Connecter MetaMask</button>
+      </div>
+    </header>
+
+    <main class="container student-layout">
+      <div id="connectBanner" class="banner">
+        Connecte ton wallet MetaMask pour charger tes annonces et discuter avec l'assistant.
+      </div>
+
+      <div class="student-board">
+        <aside class="student-side">
+          <section class="card">
+            <h2>Fil d'annonces</h2>
+            <p class="subtitle">Filtrées selon ton groupe. Clique « J'ai lu » pour signer ton accusé.</p>
+            <div id="feed" class="feed"><div class="empty">Connecte ton wallet…</div></div>
+          </section>
+
+          <section class="card">
+            <h2>Contrôle document</h2>
+            <p class="subtitle">Dépose un fichier : son SHA-256 est comparé à la blockchain.</p>
+            <div id="dropzone" class="dropzone">
+              Glisse un fichier ici, ou clique pour choisir
+              <input id="fileInput" type="file" class="hidden" />
+            </div>
+            <div id="verifyResult"></div>
+          </section>
+        </aside>
+
+        <section class="card student-chat">
+          <h2>Assistant IA</h2>
+          <p class="subtitle">Pose une question sur tes cours. Les réponses ne couvrent que ton groupe.</p>
+          <div class="chat">
+            <div id="chatLog" class="chat-log">
+              <div class="msg bot">Bonjour 👋 Pose-moi une question sur tes annonces de cours.</div>
+            </div>
+            <form id="chatForm" class="chat-input">
+              <input id="chatInput" type="text" placeholder="Ex : quand est l'examen ?" autocomplete="off" />
+              <button class="btn" type="submit">Envoyer</button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="student.js"></script>
+  </body>
+</html>

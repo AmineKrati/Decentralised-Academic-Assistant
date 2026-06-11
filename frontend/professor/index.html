@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Console Professeur — AcadChain Hub</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2214%22 fill=%22%23101827%22/><text x=%2250%22 y=%2262%22 font-size=%2238%22 font-family=%22Arial%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%23ffb84d%22>AH</text></svg>" />
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand"><span class="logo">PR</span> Console Professeur</div>
+      <nav class="nav-links">
+        <a href="../index.html">Accueil</a>
+        <a href="../student/index.html">Étudiant</a>
+      </nav>
+      <div class="wallet">
+        <span id="walletPill" class="pill"><span class="dot"></span> Non connecté</span>
+        <button id="connectBtn" class="btn small">Connecter MetaMask</button>
+      </div>
+    </header>
+
+    <main class="container professor-layout">
+      <div id="roleBanner" class="banner">
+        Connecte un wallet ayant le rôle <strong>PROFESSOR</strong> pour publier.
+      </div>
+
+      <div class="professor-board">
+        <section class="card professor-history">
+          <h2>Historique &amp; accusés</h2>
+          <p class="subtitle">Clique sur une annonce pour voir qui l'a lue (et quand).</p>
+          <div id="adminFeed" class="feed"><div class="empty">Connecte ton wallet…</div></div>
+        </section>
+
+        <aside class="professor-actions">
+          <section class="card">
+            <h2>Nouvelle annonce</h2>
+            <p class="subtitle">Le hash du contenu est ancré on-chain et indexé pour l'assistant.</p>
+            <form id="publishForm">
+              <label for="category">Catégorie</label>
+              <select id="category">
+                <option value="exam">Examen</option>
+                <option value="deadline">Deadline</option>
+                <option value="schedule">Horaire</option>
+                <option value="info">Information</option>
+              </select>
+              <label for="targetGroup">Groupe cible</label>
+              <select id="targetGroup">
+                <option value="all">Tous</option>
+                <option value="MF1">MF1</option>
+                <option value="MF2">MF2</option>
+              </select>
+              <label for="content">Contenu</label>
+              <textarea id="content" placeholder="Ex : L'examen aura lieu le 12 juin en salle B204."></textarea>
+              <div class="form-actions">
+                <button class="btn" type="submit">Publier on-chain</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="card">
+            <h2>Registre document</h2>
+            <p class="subtitle">Le backend calcule le SHA-256 et l'ancre dans le registre.</p>
+            <form id="docForm">
+              <label for="docGroup">Groupe cible</label>
+              <select id="docGroup">
+                <option value="all">Tous</option>
+                <option value="MF1">MF1</option>
+                <option value="MF2">MF2</option>
+              </select>
+              <label for="docFile">Fichier</label>
+              <input id="docFile" type="file" />
+              <div class="form-actions">
+                <button class="btn accent" type="submit">Enregistrer on-chain</button>
+              </div>
+            </form>
+            <div id="docResult"></div>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <script type="module" src="professor.js"></script>
+  </body>
+</html>

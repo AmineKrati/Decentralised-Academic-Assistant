@@ -1,0 +1,10 @@
+{
+  "name": "report-generator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "marked": "^5.1.1",
+    "puppeteer": "^21.3.8"
+  }
+}

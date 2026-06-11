@@ -1,0 +1,32 @@
+{
+  "name": "academic-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Assistant Académique Décentralisé — plateforme de communication académique immuable (smart contracts + agent IA RAG + backend Node.js).",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev-all.mjs",
+    "contracts:compile": "pnpm --filter contracts compile",
+    "contracts:test": "pnpm --filter contracts test",
+    "contracts:node": "pnpm --filter contracts node",
+    "contracts:deploy": "pnpm --filter contracts deploy:local",
+    "backend:dev": "pnpm --filter backend dev",
+    "backend:start": "pnpm --filter backend start",
+    "frontend:serve": "pnpm --filter backend serve:frontend"
+  },
+  "engines": {
+    "node": ">=20.19.0",
+    "pnpm": ">=9"
+  },
+  "packageManager": "pnpm@9.15.4",
+  "keywords": [
+    "blockchain",
+    "solidity",
+    "hardhat",
+    "viem",
+    "rag",
+    "express",
+    "academic"
+  ],
+  "license": "MIT"
+}
